@@ -1,0 +1,37 @@
+{
+  "source": "eCFR versioner API",
+  "title": 21,
+  "date": "2026-12-03",
+  "sections": {
+    "113.3": {
+      "file": "113.3.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-21.xml?section=113.3",
+      "bytes": 6400,
+      "sha256": "1e0dc904dcf219d73af3b44b3541765ef84d0d16395f267564ca0217a672c45b"
+    },
+    "114.3": {
+      "file": "114.3.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-21.xml?section=114.3",
+      "bytes": 2628,
+      "sha256": "c9a33f5d32eb8dab4f13781259e11b67c6cef69dd411449518204ef22171aa33"
+    },
+    "117.3": {
+      "file": "117.3.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-21.xml?section=117.3",
+      "bytes": 18896,
+      "sha256": "335095b919f377717d37eddd93b77e22bb68577542862834238965000bd72446"
+    },
+    "117.5": {
+      "file": "117.5.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-21.xml?section=117.5",
+      "bytes": 23068,
+      "sha256": "19eb1c557a1c1efcda6dccf89aa29d0d4caee77f23e360284c8ee5a426783116"
+    },
+    "117.201": {
+      "file": "117.201.xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-21.xml?section=117.201",
+      "bytes": 5619,
+      "sha256": "e6961a3e17ef67933582114cbb7912f4593ae121dccafe24c06c14c669c7bff0"
+    }
+  }
+}

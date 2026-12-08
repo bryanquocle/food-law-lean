@@ -1,0 +1,44 @@
+{
+  "thresholds": {
+    "verySmallBusinessLimitUSD": 1372952,
+    "qualifiedEndUserSalesLimitUSD": 686476
+  },
+  "product": {
+    "baseNaturalPH100": 560,
+    "finishedEqPH100": 410,
+    "aw1000": 960,
+    "isAlcoholicBeverage": false,
+    "isTomatoProduct": false,
+    "isCarbonatedBeverage": false,
+    "isJamJellyPreserve": false,
+    "acidAdded": true,
+    "smallLowAcidWithNoSigPHShift": false,
+    "thermallyProcessed": true,
+    "hermeticallySealed": true,
+    "storedRefrigerated": false,
+    "distributedRefrigerated": false,
+    "retailedRefrigerated": false
+  },
+  "facility": {
+    "requiredToRegisterSec415": true,
+    "isFarm": false,
+    "isFarmMixedType": false,
+    "activityWithinFarmDef": false,
+    "fishingVesselNotRegistered": false,
+    "solelyHoldingOrTransportingRAC": false,
+    "solelyNutHullingShellingDrying": false,
+    "farmDryingProduce112": false,
+    "solelyRawAgNonProduceStorage": false,
+    "avg3YrFoodSalesAndValueUSD": 4500000,
+    "avg3YrTotalFoodSalesUSD": 4500000,
+    "majoritySalesToQualifiedEndUsers": false,
+    "inComplianceWithPart113": false,
+    "inComplianceWithPart114": true,
+    "inComplianceWithPart120": false,
+    "inComplianceWithPart123": false,
+    "inComplianceWithPart111And761": false,
+    "subjectToProduceSafety419": false,
+    "alcoholFacilityTTBAnd415": false,
+    "qualifiedExemptionWithdrawnSubpartE": false
+  }
+}

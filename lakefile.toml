@@ -1,0 +1,10 @@
+name = "foodlaw"
+version = "0.1.0"
+defaultTargets = ["FoodLaw", "foodlaw"]
+
+[[lean_lib]]
+name = "FoodLaw"
+
+[[lean_exe]]
+name = "foodlaw"
+root = "Main"

@@ -1,0 +1,4 @@
+.lake/
+build/
+Backups/
+CLAUDE_HANDOFF_*.md
