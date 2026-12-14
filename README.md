@@ -78,6 +78,10 @@ lake exe foodlaw classify examples/pickled_jalapenos.json
 
 Core modules import only Lean core (no Mathlib, no `Lean.*`). JSON and IO live in `FoodLaw/Cli.lean` and `Main.lean`.
 
+## Used by
+
+[food-law-eval](https://github.com/bryanquocle/food-law-eval) uses this model, pinned at commit `9a4576b`, as the reference oracle for a pre-specified benchmark of how language models apply Parts 113, 114 and 117 (160 cases; [pre-specification lock](https://github.com/bryanquocle/food-law-eval-prereg/tree/v1-prereg-locked); report and data at [doi:10.5281/zenodo.25207818](https://doi.org/10.5281/zenodo.25207818)). Archived oracle: [doi:10.5281/zenodo.25207816](https://doi.org/10.5281/zenodo.25207816).
+
 ## Author
 
 Bryan Quoc Le, Ph.D., Mendocino Food Consulting LLC.
