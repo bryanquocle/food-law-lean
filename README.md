@@ -64,19 +64,91 @@ All 13 are checked by the kernel (`by decide`) and again at runtime by `selftest
 - § 117.7 and § 117.206: Storage of unexposed packaged food.
 - Retort and lethality rules (§ 113.40, F0), and Parts 111, 112, 120, 123 and 9 CFR, which are modeled only as input flags.
 
-## Build and verify
+## How to Use This System
 
-Requires [elan](https://github.com/leanprover/elan). The toolchain is pinned in `lean-toolchain` (Lean 4.36.0).
+### For Non-Programmers (Food Scientists, QA/Regulatory Specialists, Attorneys)
 
-```
+You can inspect what this model proves without installing any software, or run your own product scenario in about 10 minutes.
+
+#### Option A: Review the rules and proofs in your browser (no install)
+1. **Check the source regulations:** Open `data/ecfr/` to view the exact FDA eCFR text snapshot (`2026-12-03`) used by the model.
+2. **Read the proved guarantees:** See the **Theorems** table above (or open `FoodLaw/Theorems.lean`) for the 7 structural properties mechanically verified against the encoded rules—for example, that Part 114 compliance never exempts a facility from Part 117 Subpart C preventive controls.
+3. **Check the worked examples:** Open `FoodLaw/Cases.lean` to see 13 concrete food scenarios (canned green beans, tomatoes at pH 4.65 vs. 4.70, pickled jalapeños, lacto-fermented hot sauce, refrigerated vs. ambient salsa, qualified facilities) and their exact regulatory outputs.
+
+#### Option B: Test your own product and facility locally
+1. **Install Lean 4 (`elan`):** Download and run the installer from [github.com/leanprover/elan](https://github.com/leanprover/elan). Restart your terminal after installing.
+2. **Download this repository:** Click **Code → Download ZIP** on GitHub and unzip it to a folder on your computer.
+3. **Open a terminal in that folder** (PowerShell on Windows; Terminal on macOS) and run:
+   ```powershell
+   lake build
+   ```
+   This downloads the exact pinned Lean version (`4.36.0`) and compiles the model.
+4. **Verify that every proof is real (no shortcuts):**
+   - Windows (PowerShell): `.\tools\audit.ps1`
+   - macOS / Linux: `bash tools/audit.sh`
+   - Look for `AUDIT PASS` at the bottom. That confirms every theorem and test case was checked by Lean's proof kernel with zero unproven assumptions (`sorry`).
+5. **Run the built-in example:**
+   ```powershell
+   lake exe foodlaw classify examples/pickled_jalapenos.json
+   ```
+6. **Test your own scenario:**
+   - Make a copy of `examples/pickled_jalapenos.json` (e.g., `my_product.json`) and open it in Notepad, TextEdit, or VS Code.
+   - Edit the values for your product and facility. Note the **scaled-integer format** (no decimals):
+     - `baseNaturalPH100` and `finishedEqPH100`: multiply pH by 100 (e.g., pH `4.60` → `460`, pH `4.10` → `410`).
+     - `aw1000`: multiply water activity by 1000 (e.g., aw `0.850` → `850`, `0.960` → `960`).
+     - `thresholds`: update `verySmallBusinessLimitUSD` and `qualifiedEndUserSalesLimitUSD` if FDA has published newer inflation-adjusted cutoffs.
+   - Run:
+     ```powershell
+     lake exe foodlaw classify my_product.json
+     ```
+   - Read the JSON output for `classification`, `obligations` (Parts 113, 114, 117 Subparts B/C/G, § 117.201), `advisories` (flags whenever an outcome depends on an interpretive assumption), and pinned eCFR citations.
+
+> **Reminder:** This tool checks the encoded text of §§ 113.3, 114.3, 117.3, 117.5, and 117.201. It is not legal advice and does not replace a process authority, PCQI, or regulatory counsel.
+
+---
+
+### For Programmers & Formal-Methods Engineers
+
+#### 1. Environment & Reproducible Build
+- **Toolchain:** Pinned via `lean-toolchain` (`leanprover/lean4:v4.36.0`). `elan` resolves it automatically.
+- **Dependencies:** Pure Lean 4 core—no Mathlib, no external Lean packages, no floating-point arithmetic. All physical quantities are scaled integers (`pH100`, `aw1000`) and rules are total, decidable functions backing both the CLI and kernel proofs.
+
+```bash
+git clone https://github.com/bryanquocle/food-law-lean.git
+cd food-law-lean
 lake build
-bash tools/audit.sh      # macOS/Linux/Git Bash: no sorry / native_decide / axiom; prints #print axioms for all theorems
-.\tools\audit.ps1        # Windows PowerShell equivalent
-lake exe foodlaw selftest
-lake exe foodlaw classify examples/pickled_jalapenos.json
 ```
 
-Core modules import only Lean core (no Mathlib, no `Lean.*`). JSON and IO live in `FoodLaw/Cli.lean` and `Main.lean`.
+#### 2. Verification & CI Audit Gate
+Run the full audit script before trusting or shipping any change:
+
+```bash
+# macOS / Linux / Git Bash
+bash tools/audit.sh
+
+# Windows PowerShell
+.\tools\audit.ps1
+```
+
+The audit gate enforces four invariants:
+1. Clean `lake build` with zero errors.
+2. Zero forbidden proof tokens (`sorry`, `native_decide`, `axiom`, `admit`) outside comments.
+3. Core modules (`Types`, `Part113`, `Part114`, `Part117`, `Classifier`, `Theorems`, `Cases`) do not import `Lean.*` (IO/JSON stays isolated in `FoodLaw/Cli.lean` and `Main.lean`).
+4. `#print axioms` on every theorem in `Theorems.lean` and `Cases.lean` depends only on standard Lean axioms (`propext`, `Quot.sound`, `Classical.choice`).
+
+#### 3. CLI & Programmatic / Batch Integration
+- **Dump canonical input schema:** `lake exe foodlaw schema`
+- **Run kernel-matched runtime self-tests:** `lake exe foodlaw selftest`
+- **Classify from file or stdin (for eval harnesses / pipelines):**
+  ```bash
+  lake exe foodlaw classify examples/pickled_jalapenos.json
+  cat case.json | lake exe foodlaw classify -
+  ```
+- **Input validation:** The CLI rejects out-of-range physical values (`pH100 ∉ [0, 1400]`, `aw1000 ∉ [0, 1000]`) with a non-zero exit code.
+
+#### 4. Extending or Auditing the Model
+- **Regulatory provenance:** Snapshot hashes live in `data/ecfr/manifest.json`. Refetch against the live eCFR API with `python tools/fetch_ecfr.py` and diff before updating rule logic.
+- **Adding theorems or test cases:** Keep new logic pure inside `FoodLaw/` (no `IO`/`Lean.*`), prove concrete boundary cases via kernel reduction (`by decide` in `FoodLaw/Cases.lean`), and re-run `tools/audit.sh` / `tools/audit.ps1` to confirm zero non-standard axioms.
 
 ## Used by
 
